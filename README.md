@@ -1,8 +1,23 @@
 # Mando — SalesRep App
 
+![Flutter](https://img.shields.io/badge/Flutter-3.8%2B-02569B?logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-3.8-0175C2?logo=dart&logoColor=white)
+![Platform](https://img.shields.io/badge/platform-Android%20%7C%20iOS-lightgrey)
+![State management](https://img.shields.io/badge/state-Riverpod-6D4AFF)
+
 A Flutter mobile app for field sales reps: manage customers, run store visits, place orders, collect payments, and track everything against a live balance/credit picture — all scoped to the rep's own book of business.
 
 This app covers the **SalesRep** role only. Admin/Manager tooling (approvals, reporting, user management) lives in a separate dashboard and is out of scope here.
+
+## Screenshots
+
+| Dashboard | Customers | Customer Detail |
+|---|---|---|
+| ![Dashboard](docs/screenshots/dashboard.png) | ![Customers](docs/screenshots/customers.png) | ![Customer Detail](docs/screenshots/customer_detail.png) |
+
+| Orders | Payments |
+|---|---|
+| ![Orders](docs/screenshots/orders.png) | ![Payments](docs/screenshots/payments.png) |
 
 ## Features
 
@@ -24,7 +39,31 @@ This app covers the **SalesRep** role only. Admin/Manager tooling (approvals, re
 - **go_router** for navigation
 - **Dio** for networking, **flutter_secure_storage** for the auth token
 - **Geolocator** for GPS visit check-in, **image_picker** for visit photos
-- Feature-first architecture: `lib/features/<feature>/{data,presentation}`
+
+## Project structure
+
+Feature-first: each feature owns its data layer (API client + models) and presentation layer (screens + Riverpod providers).
+
+```
+lib/
+├── core/                 # Cross-cutting: theme, router, networking, shared widgets
+├── features/
+│   ├── auth/
+│   ├── dashboard/
+│   ├── customers/
+│   ├── visits/
+│   ├── orders/
+│   ├── payments/
+│   ├── products/
+│   ├── notifications/
+│   └── shell/            # Bottom-nav app shell
+│       └── <feature>/
+│           ├── data/            # API client + models
+│           └── presentation/
+│               ├── providers/   # Riverpod providers
+│               └── screens/
+└── app.dart
+```
 
 ## Getting started
 
