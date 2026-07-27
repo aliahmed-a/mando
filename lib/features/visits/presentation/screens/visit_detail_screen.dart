@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../../core/network/api_exception.dart';
+import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/router/routes.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/initials_avatar.dart';
@@ -120,7 +121,7 @@ class _VisitPhotosSection extends ConsumerWidget {
       ref.invalidate(visitImagesProvider(visitId));
     } on ApiException catch (e) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      showErrorSnack(context, e.message);
     }
   }
 
@@ -251,7 +252,7 @@ class _VisitImageViewerScreen extends ConsumerWidget {
       Navigator.of(context).pop();
     } on ApiException catch (e) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      showErrorSnack(context, e.message);
     }
   }
 
@@ -378,7 +379,7 @@ class _ActiveVisitActions extends ConsumerWidget {
       ref.invalidate(dashboardSummaryProvider);
     } on ApiException catch (e) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      showErrorSnack(context, e.message);
     }
   }
 

@@ -19,6 +19,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   final _passwordController = TextEditingController();
   bool _obscurePassword = true;
 
+  /// Flipped by the first sign-in attempt: errors stay hidden until then,
+  /// after which each field re-checks itself live as it's corrected.
+  bool _autovalidate = false;
+
   @override
   void dispose() {
     _emailController.dispose();
@@ -27,6 +31,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   }
 
   Future<void> _submit() async {
+    setState(() => _autovalidate = true);
     if (!(_formKey.currentState?.validate() ?? false)) return;
     FocusScope.of(context).unfocus();
     await ref.read(authControllerProvider.notifier).login(
@@ -66,6 +71,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       padding: const EdgeInsets.fromLTRB(28, 32, 28, 28),
                       child: Form(
                         key: _formKey,
+                        autovalidateMode: _autovalidate ? AutovalidateMode.always : AutovalidateMode.disabled,
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
