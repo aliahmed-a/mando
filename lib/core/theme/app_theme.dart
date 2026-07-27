@@ -100,6 +100,13 @@ class AppTheme {
           borderRadius: BorderRadius.circular(radius),
           borderSide: BorderSide(color: colorScheme.error),
         ),
+        // Without this, focusing an invalid field falls back to focusedBorder
+        // and the red outline disappears exactly when the user taps in to fix
+        // it — the one moment it needs to still be there.
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(radius),
+          borderSide: BorderSide(color: colorScheme.error, width: 1.6),
+        ),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(

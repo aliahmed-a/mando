@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/network/api_exception.dart';
+import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/router/routes.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../payments/presentation/providers/payments_provider.dart';
@@ -25,7 +26,7 @@ class NotificationsListScreen extends ConsumerWidget {
       ref.invalidate(unreadSummaryProvider);
     } on ApiException catch (e) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      showErrorSnack(context, e.message);
     }
   }
 
@@ -49,7 +50,7 @@ class NotificationsListScreen extends ConsumerWidget {
       context.push(Routes.paymentDetail(payment.id), extra: payment);
     } on ApiException catch (e) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      showErrorSnack(context, e.message);
     }
   }
 
